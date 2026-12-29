@@ -657,7 +657,7 @@ type Matcher1<F extends TypeLambda<[never], Tagged>> =
     }
   : {
       <T extends HKTParams<F>[0], R>(
-        adt: T,
+        adt: ApplyHKT<F, [T]>,
         cases: {
           readonly [Tag in Instantiate<F>["_tag"]]: (
             ...args: ExtractFields<FilterTagged<ApplyHKT<F, [T]>, Tag>>
@@ -939,7 +939,7 @@ type Matcher1W<F extends TypeLambda<[never], Tagged>> =
           ) => unknown;
         },
       >(
-        adt: T,
+        adt: ApplyHKT<F, [T]>,
         cases: Cases,
       ): ReturnType<Extract<ValueOf<Cases>, (...args: never) => unknown>>;
       <

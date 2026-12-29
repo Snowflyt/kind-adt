@@ -1,5 +1,5 @@
 import { pipe } from "effect";
-import type { Arg0, Arg1, HKT, HKT2 } from "hkt-core";
+import type { Arg0, Arg1, HKT, HKT2, TypeLambda } from "hkt-core";
 import { describe, equal, expect, it } from "typroof";
 
 import type { Data, Pipeable, Tagged } from "../src";
@@ -464,6 +464,43 @@ describe("ADT.match(W)", () => {
       },
     });
     expect(resultW2).to(equal<number | Result<number, string>>);
+  });
+
+  it("should generate match functions for generic ADTs with a constrained type parameter", () => {
+    type Key<T extends string> = Data<{
+      Named: [name: T];
+      Unnamed: [];
+    }>;
+
+    const Key = make<KeyHKT>();
+    interface KeyHKT extends TypeLambda<[name: string]> {
+      return: Key<Arg0<this>>;
+    }
+
+    const key = Key.Named<"foo" | "bar">("foo");
+
+    const result = Key.match(key, {
+      Named: (name) => {
+        expect(name).to(equal<"foo" | "bar">);
+        return name.length;
+      },
+      Unnamed: () => 0,
+    });
+    expect(result).to(equal<number>);
+
+    const resultW = Key.matchW(key, {
+      Named: (name) => {
+        expect(name).to(equal<"foo" | "bar">);
+        return name;
+      },
+      Unnamed: () => 0,
+    });
+    expect(resultW).to(equal<"foo" | "bar" | number>);
+
+    // @ts-expect-error
+    Key.match("foo", { Named: () => 1, Unnamed: () => 0 });
+    // @ts-expect-error
+    Key.matchW("foo", { Named: () => 1, Unnamed: () => 0 });
   });
 
   it("should generate curried match functions for generic ADTs", () => {

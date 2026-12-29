@@ -6,6 +6,7 @@
     "lib": ["ESNext"],
     "module": "ESNext",
     "types": ["node"],
+    "rootDir": ".",
     "erasableSyntaxOnly": false
   },
   "include": ["src/**/*", "test/**/*", "bench/**/*"],

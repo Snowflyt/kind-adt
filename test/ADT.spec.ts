@@ -250,7 +250,7 @@ describe("ADT.match(W)", () => {
     expect(resultW2).toEqual(42);
   });
 
-  it("should generate match functions with runtime variants", () => {
+  it("should generate curried match functions with runtime variants", () => {
     type Result<T, E> = Data<{
       Ok: [value: T];
       Err: [error: E];
@@ -397,7 +397,7 @@ describe("ADT.if*", () => {
     }
 
     expect(Result.ifOk(Result.Ok(42), (n) => n * 2)).toEqual(84);
-    expect(Result.ifOk(Result.Err("Oops!"), (n) => n * 2)).toEqual(undefined);
+    expect(Result.ifOk(Result.Err("Oops!"), (n: number) => n * 2)).toBeUndefined();
     expect(
       Result.ifOk(
         Result.Ok(42),
@@ -408,12 +408,12 @@ describe("ADT.if*", () => {
     expect(
       Result.ifOk(
         Result.Err("Oops!"),
-        (n) => n * 2,
+        (n: number) => n * 2,
         () => "Error",
       ),
     ).toEqual("Error");
 
-    expect(Result.ifErr(Result.Ok(42), (e) => e)).toEqual(undefined);
+    expect(Result.ifErr(Result.Ok(42), (e) => e)).toBeUndefined();
     expect(Result.ifErr(Result.Err("Oops!"), (e) => e)).toEqual("Oops!");
     expect(
       Result.ifErr(
@@ -443,7 +443,7 @@ describe("ADT.if*", () => {
     }
 
     expect(Option.ifSome(Option.Some(42), (n) => n * 2)).toEqual(84);
-    expect(Option.ifSome(Option.None, (n: number) => n * 2)).toEqual(undefined);
+    expect(Option.ifSome(Option.None, (n: number) => n * 2)).toBeUndefined();
     expect(
       Option.ifSome(
         Option.Some(42),
@@ -459,7 +459,7 @@ describe("ADT.if*", () => {
       ),
     ).toEqual("Error");
 
-    expect(Option.ifNone(Option.Some(42), () => "Error")).toEqual(undefined);
+    expect(Option.ifNone(Option.Some(42), () => "Error")).toBeUndefined();
     expect(Option.ifNone(Option.None, () => "Error")).toEqual("Error");
     expect(
       Option.ifNone(

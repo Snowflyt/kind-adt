@@ -7,7 +7,6 @@ import { jsdoc } from "eslint-plugin-jsdoc";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 import sonarjs from "eslint-plugin-sonarjs";
 import sortDestructureKeys from "eslint-plugin-sort-destructure-keys";
-import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
@@ -35,7 +34,6 @@ export default defineConfig(
         },
         tsconfigRootDir: import.meta.dirname,
       },
-      globals: { ...globals.browser },
     },
     rules: {
       "@typescript-eslint/restrict-plus-operands": [
